@@ -7,8 +7,7 @@
 This is the organization of the Hermit unikernel project from RWTH Aachen University.
 These are the main components of the project:
 
-- [hermit-os/kernel](https://github.com/hermit-os/kernel) is the Hermit kernel.
-- [hermit-os/hermit-rs](https://github.com/hermit-os/hermit-rs) provides Rust application support.
+- [hermit-os/kernel](https://github.com/hermit-os/kernel) is the Hermit kernel and demo applications.
 - [hermit-os/hermit-c](https://github.com/hermit-os/hermit-c) provides C application support.
 - [hermit-os/uhyve](https://github.com/hermit-os/uhyve) is a specialized hypervisor for Hermit.
 - [hermit-os/hermit-no-std](https://github.com/hermit-os/hermit-no-std) is an example to boot a Hermit application with Rust's standard library.
