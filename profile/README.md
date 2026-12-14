@@ -24,7 +24,9 @@ Several scientific publications have been made based on the Hermit project:
 <details>
     <summary>Publications</summary>
 
-- Kröning, Martin; Lankes, Stefan; Klimt, Jonathan Christoph; Monti, Antonello; "From Browser to Kernel: Exploring a Lightweight Sandboxed Approach for Unikernel Extensions" in Proceedings of the 13th Workshop on Programming Languages and Operating Systems, in PLOS ’25. New York, NY, USA: Association for Computing Machinery, Oktober 2025, pp. 127–135. <https://doi.org/10.1145/3764860.3768334>    
+- Klimt, Jonathan, Sarah Simon, Martin Kröning, Ellen Emilia Anna Zscheile, Panagiotis Vasilopoulos, Stefan Lankes and Antonello Monti. “Blink and you miss it — VMM-OS Co-Design for Millisecond Boot of Isolated Serverless Applications.” *Proceedings of the 14th Workshop on Programming Languages and Operating Systems (2026)* <https://doi.org/10.1145/3831586.3838146>
+- Kröning, Martin, Vincent Feinendegen, Stefan Lankes, Sarah Simon, Jonathan Klimt and Antonello Monti. “Dissecting the Performance Impact of System Calls.” *Proceedings of the 14th Workshop on Programming Languages and Operating Systems (2026)* <https://doi.org/10.1145/3831586.3838146>
+- Kröning, Martin; Lankes, Stefan; Klimt, Jonathan Christoph; Monti, Antonello; "From Browser to Kernel: Exploring a Lightweight Sandboxed Approach for Unikernel Extensions" in *Proceedings of the 13th Workshop on Programming Languages and Operating Systems, in PLOS ’25. New York, NY, USA: Association for Computing Machinery, Oktober 2025*, pp. 127–135. <https://doi.org/10.1145/3764860.3768334>    
 - Niklas Eiling, Martin Kröning, Jonathan Klimt, Philipp Fensch, Stefan Lankes, and Antonello Monti. 2023. GPU Acceleration in Unikernels Using Cricket GPU Virtualization. In *Workshops of The International Conference on High Performance Computing, Network, Storage, and Analysis (SC-W 2023), November 12–17, 2023, Denver, CO, USA*. ACM, New York, NY, USA, 8 pages. <https://doi.org/10.1145/3624062.3624236>
 - Jonathan Klimt, Martin Kröning, Stefan Lankes, and Antonello Monti. 2023. On the Challenge of Sound Code for Operating Systems. In *Proceedings of the 12th Workshop on Programming Languages and Operating Systems* (Koblenz, Germany) *(PLOS ’23)*. Association for Computing Machinery, New York, NY, USA, 83–90. <https://doi.org/10.1145/3623759.3624554>
 - Stefan Lankes, Jonathan Klimt, Jens Breitbart, and Simon Pickartz. 2020. RustyHermit: A Scalable, Rust-Based Virtual Execution Environment. In *High Performance Computing*, Heike Jagode, Hartwig Anzt, Guido Juckeland, and Hatem Ltaief (Eds.). Springer International Publishing, Cham, 331–342. <https://doi.org/10.1007/978-3-030-59851-8_22>
@@ -40,6 +42,42 @@ Several scientific publications have been made based on the Hermit project:
     <summary>BibTeX</summary>
 
 ```bibtex
+@inproceedings{10.1145/3831586.3838151,
+	author = {Klimt, Jonathan and Simon, Sarah and Kröning, Martin and Zscheile, Ellen Emilia Anna and Vasilopoulos, Panagiotis and Lankes, Stefan and Monti, Antonello},
+	title = {Blink and you miss it — VMM-OS Co-Design for Millisecond Boot of Isolated Serverless Applications},
+	year = {2026},
+	isbn = {9798400728778},
+	publisher = {Association for Computing Machinery},
+	address = {New York, NY, USA},
+	url = {https://doi.org/10.1145/3831586.3838151},
+	doi = {10.1145/3831586.3838151},
+	abstract = {For serverless applications, it is the de facto standard to use virtual machines (VMs) to ensure that each customer's workload is properly isolated from others. However, VMs and Virtual Machine Managers (VMMs) separately incur a high overhead in terms of startup latency and computation due to OS duplication and device emulation. This results in boot times being orders of magnitude higher than the typical serverless workload.In this work we present a Co-Design approach of a custom VMM and a unikernel for serverless workloads. By optimizing the VMM for the kernel, we can reach boot times of less than ~20ms which is less than half the boot time of the second fastest hypervisor running the same kernel and almost 10 {\texttimes} less than a minimal Linux boot. We further introduce application templates based on instruction accurate snapshots at application boot that can further reduce the time from VM invocation to first packet to as little as 2 ms - 50 {\texttimes} less than Linux on the fastest hypervisor.},
+	booktitle = {Proceedings of the 14th Workshop on Programming Languages and Operating Systems},
+	pages = {42–49},
+	numpages = {8},
+	keywords = {Virtual Machine Manager, Virtualization, Unikernel, Hypervisor, Library OS, Linux, Cold Boot, Kernel, Serverless computing, Function as a Service (FaaS), Hermit, KVM, Application template, VM snapshot, microVM, Memory footprint, Boottime},
+	location = {Prague, Czech Republic},
+	series = {PLOS '26}
+}
+
+@inproceedings{10.1145/3831586.3838146,
+	author = {Kröning, Martin and Feinendegen, Vincent and Lankes, Stefan and Simon, Sarah and Klimt, Jonathan and Monti, Antonello},
+	title = {Dissecting the Performance Impact of System Calls},
+	year = {2026},
+	isbn = {9798400728778},
+	publisher = {Association for Computing Machinery},
+	address = {New York, NY, USA},
+	url = {https://doi.org/10.1145/3831586.3838146},
+	doi = {10.1145/3831586.3838146},
+	abstract = {Unikernels are an approach to reducing the performance overhead of switching from process-based isolation techniques such as containers to the strong isolation capabilities of hardware-assisted virtualization. Unikernels derive a structural benefit from usually running only one process in kernel mode, which allows replacing traditional system calls with libOS function calls. This paper aims to quantify these performance benefits at the system-call boundary by adding support for traditional system calls to an existing libOS so that each mechanism in the system-call path can be configured individually.We find that CPU vulnerability mitigations dominate raw system-call latency and application-level performance in our experiments, adding hundreds of nanoseconds to system-call latency. In contrast, the additional overhead of unmitigated traditional x86-64 system calls over unikernel function calls is only tens of nanoseconds and does not measurably affect our TCP and HTTP workloads. By comparing function-call-based unikernels with single-process, distroless Linux VMs, we find that, in our workloads, system-call elimination alone is insufficient to outperform such a Linux VM. Instead, mature drivers, network-stack optimizations, and mitigation policies dominate end-to-end performance. Extremely specialized unikernels may still have advantages in image size, boot time, and co-design of application and libOS, but compatibility-oriented unikernels should not expect broad runtime speedups from replacing system calls with function calls alone.},
+	booktitle = {Proceedings of the 14th Workshop on Programming Languages and Operating Systems},
+	pages = {25–33},
+	numpages = {9},
+	keywords = {unikernels, virtualization, Linux, CPU vulnerability mitigations, overhead, latency, network I/O},
+	location = {Prague, Czech Republic},
+	series = {PLOS '26}
+}
+
 @inproceedings{kroning_browser_2025,
 	address = {New York, NY, USA},
 	series = {{PLOS} '25},
